@@ -292,9 +292,9 @@
                     <span>Meeting Scope &amp; Target</span>
                   </label>
                   <select id="meeting-category" style="padding: 10px; border-radius: 8px; width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.15); color: inherit;">
-                    <option value="general" selected>🌐 General Meeting (Entire Team Roster)</option>
+                    <option value="dept" selected>🏢 Department Meeting (Current Division)</option>
                     <option value="board">🏛️ Board Meeting (Leadership &amp; Board Members)</option>
-                    <option value="dept">🏢 Department Meeting (Current Division)</option>
+                    <option value="general">🌐 General Meeting (Saved to General Meetings Tab)</option>
                   </select>
                 </div>
 
@@ -349,8 +349,8 @@
           <span id="funding-tab-text">Funding Tracker</span>
         </button>
         <button class="view-tab" data-view="meeting-warnings" id="view-meeting-warnings-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span id="meeting-warnings-tab-text">Meeting Warnings</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span id="meeting-warnings-tab-text">General Meetings</span>
         </button>
         <button class="view-tab" data-view="leaderboard" id="view-leaderboard-btn">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -1095,8 +1095,12 @@
               </div>
             </div>
             <div id="meeting-warnings-ceo-actions" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary" id="btn-open-issue-meeting-warn" style="background: linear-gradient(135deg, #f59e0b, #ef4444); border: 1px solid rgba(239, 68, 68, 0.5); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: #fff;">
-                <span>⚠️ Issue Meeting Warning</span>
+              <button type="button" class="btn-primary" id="btn-open-create-meeting-modal" style="background: linear-gradient(135deg, #2563eb, #7c3aed); border: 1px solid rgba(124, 58, 237, 0.5); padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
+                <span>📅 Log General Meeting &amp; Attendance</span>
+              </button>
+              <button type="button" class="btn-secondary" id="btn-open-issue-meeting-warn" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: #f87171;">
+                <span>⚠️ Quick Warning</span>
               </button>
             </div>
           </div>
@@ -1122,6 +1126,19 @@
               <span style="font-size: 0.72rem; color: #fbbf24; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; display: block;">Warned Members</span>
               <div id="mtg-kpi-warned-members" style="font-size: 1.6rem; font-weight: 800; color: #f59e0b; margin-top: 4px;">0</div>
               <span style="font-size: 0.74rem; color: var(--white-muted);">&ge; 1 Missed General Meeting</span>
+            </div>
+          </div>
+
+          <!-- General Meetings Log (Individual Meeting Records & Attendance Breakdown) -->
+          <div style="margin-bottom: 26px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+              <h3 style="margin: 0; font-size: 1rem; font-weight: 700; color: #e2e8f0; display: flex; align-items: center; gap: 8px;">
+                <span>📅 Recorded General Meetings</span>
+              </h3>
+              <span style="font-size: 0.78rem; color: var(--white-muted);">General meetings are isolated here and do not appear on sub-team Kanban boards.</span>
+            </div>
+            <div id="general-meetings-log" style="display: flex; flex-direction: column; gap: 12px;">
+              <!-- Rendered Dynamically -->
             </div>
           </div>
 
@@ -1194,6 +1211,99 @@
               <button type="submit" id="modal-issue-warn-submit-btn" class="btn-primary" style="background: linear-gradient(135deg, #f59e0b, #ef4444); border: none; padding: 9px 20px; border-radius: 8px; font-weight: 700; color: #fff; cursor: pointer; font-size: 0.85rem;">Confirm &amp; Record Warning</button>
             </div>
           </form>
+        </div>
+      </div>
+
+      <!-- Modal: Issue Meeting & Track Attendance (Full Batch Disciplinary Engine) -->
+      <div id="modal-create-track-meeting" style="display: none; position: fixed; inset: 0; z-index: 10001; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); padding: 16px;">
+        <div style="background: #0f172a; border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 16px; width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 16px 50px rgba(0, 0, 0, 0.7); position: relative; color: #fff; overflow: hidden;">
+          <!-- Header -->
+          <div style="padding: 18px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(30, 41, 59, 0.5);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(147, 51, 234, 0.3)); border: 1px solid rgba(59, 130, 246, 0.5); padding: 8px; border-radius: 10px; color: #60a5fa; display: inline-flex;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
+              </span>
+              <div>
+                <h3 style="margin: 0; font-size: 1.18rem; font-weight: 800; color: #fff;">Issue Meeting &amp; Track Attendance</h3>
+                <p style="margin: 3px 0 0 0; font-size: 0.8rem; color: var(--white-muted);">Mark who attended. Anyone left unselected automatically receives an official warning and email notice.</p>
+              </div>
+            </div>
+            <button type="button" id="modal-create-meeting-close-btn" style="background: transparent; border: none; font-size: 1.6rem; color: var(--white-muted); cursor: pointer; line-height: 1; padding: 4px;">&times;</button>
+          </div>
+
+          <!-- Body (Scrollable) -->
+          <div style="padding: 18px 24px; overflow-y: auto; flex: 1;">
+            <!-- Form Details Grid -->
+            <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-bottom: 12px;">
+              <div>
+                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--white-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em;">Meeting Title *</label>
+                <input type="text" id="new-mtg-title" required placeholder="e.g. General Meeting - 20/11/2026 at 6:00 PM" style="width: 100%; padding: 9px 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; font-size: 0.88rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--white-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em;">Date &amp; Time *</label>
+                <input type="datetime-local" id="new-mtg-datetime" required style="width: 100%; padding: 9px 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; font-size: 0.88rem;" />
+              </div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--white-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em;">Meeting Agenda / Description (Optional)</label>
+              <input type="text" id="new-mtg-desc" placeholder="e.g. Operational alignment, milestone reviews, subsystem status." style="width: 100%; padding: 9px 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; font-size: 0.88rem;" />
+            </div>
+
+            <!-- Attendance Selection Header -->
+            <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                <span style="font-size: 0.86rem; font-weight: 700; color: #fff;">Select Attendees (Checked = Attended, Unchecked = Warned):</span>
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" id="btn-mtg-select-all" style="padding: 4px 10px; border-radius: 6px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; font-size: 0.76rem; font-weight: 700; cursor: pointer;">Select All</button>
+                  <button type="button" id="btn-mtg-deselect-all" style="padding: 4px 10px; border-radius: 6px; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; font-size: 0.76rem; font-weight: 700; cursor: pointer;">Deselect All</button>
+                </div>
+              </div>
+
+              <!-- Search and Exemption Rule -->
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;">
+                <input type="text" id="mtg-attendee-search" placeholder="Quick search member name or ID..." style="flex: 1; min-width: 200px; padding: 7px 12px; border-radius: 6px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; font-size: 0.8rem;" />
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #94a3b8; cursor: pointer; user-select: none;">
+                  <input type="checkbox" id="mtg-exempt-board-cb" checked style="accent-color: #3b82f6; width: 15px; height: 15px;" />
+                  <span>Exempt Board Members from automatic absence warning</span>
+                </label>
+              </div>
+
+              <!-- Live Counter Summary Bar -->
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.78rem;">
+                <span id="pill-counter-attended" style="padding: 3px 10px; border-radius: 12px; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); font-weight: 700;">✅ 0 Attended</span>
+                <span id="pill-counter-absent" style="padding: 3px 10px; border-radius: 12px; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 700;">⚠️ 0 Absent (Will receive warning)</span>
+                <span id="pill-counter-exempt" style="padding: 3px 10px; border-radius: 12px; background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); font-weight: 600;">🛡️ 0 Exempt</span>
+              </div>
+
+              <!-- Scrollable Attendee Checklist Container -->
+              <div id="mtg-attendees-checklist" style="max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 4px;">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Email & News Options -->
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; cursor: pointer; color: #93c5fd;">
+                <input type="checkbox" id="new-mtg-send-email-cb" checked style="accent-color: #3b82f6; width: 16px; height: 16px; cursor: pointer;" />
+                <span>Dispatch official warning email immediately to absent members via <code>aeris.aast@gmail.com</code></span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; cursor: pointer; color: #cbd5e1;">
+                <input type="checkbox" id="new-mtg-announce-news-cb" checked style="accent-color: #3b82f6; width: 16px; height: 16px; cursor: pointer;" />
+                <span>Post attendance conclusion summary to Team News bulletin</span>
+              </label>
+            </div>
+
+            <div id="new-mtg-status-msg" style="display: none; padding: 10px 14px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 10px; font-weight: 600;"></div>
+          </div>
+
+          <!-- Footer -->
+          <div style="padding: 14px 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: flex-end; gap: 12px; background: rgba(30, 41, 59, 0.5);">
+            <button type="button" id="modal-create-meeting-cancel-btn" class="btn-secondary" style="padding: 9px 18px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.15); background: transparent; color: #fff; cursor: pointer; font-size: 0.85rem; font-weight: 600;">Cancel</button>
+            <button type="button" id="btn-submit-create-meeting" class="btn-primary" style="background: linear-gradient(135deg, #2563eb, #dc2626); border: none; padding: 9px 22px; border-radius: 8px; font-weight: 700; color: #fff; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 8px;">
+              <span>Confirm Meeting &amp; Issue Warnings</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -3674,6 +3784,7 @@
         const resp = await fetch(TASKS_SCRIPT_URL + '?action=getTasks');
         const data = await resp.json();
         if (data.success && Array.isArray(data.tasks)) {
+          mergeLocalMeetingWarningsIntoCloud(data.tasks);
           saveTasks(data.tasks);
           renderTasks();
         }
@@ -3682,6 +3793,24 @@
       } finally {
         _isSyncing = false;
       }
+    }
+
+    // Preserve local meetingWarnings that cloud may not store
+    function mergeLocalMeetingWarningsIntoCloud(cloudTasks) {
+      try {
+        const localTasks = JSON.parse(safeLocal.getItem(STORAGE_KEY)) || [];
+        const localMap = {};
+        localTasks.forEach(t => { if (t.meetingWarnings && Object.keys(t.meetingWarnings).length > 0) localMap[t.id] = t.meetingWarnings; });
+        cloudTasks.forEach(ct => {
+          const localWarnings = localMap[ct.id];
+          if (localWarnings && (!ct.meetingWarnings || Object.keys(ct.meetingWarnings).length === 0)) {
+            ct.meetingWarnings = localWarnings;
+          }
+          // Also preserve type and meetingCategory if missing
+          if (ct.id && ct.id.startsWith('gm_') && !ct.type) ct.type = 'meeting';
+          if (ct.id && ct.id.startsWith('gm_') && !ct.meetingCategory) ct.meetingCategory = 'general';
+        });
+      } catch(e) {}
     }
 
     // Cloud sync: push a new task to the Google Sheet
@@ -3781,7 +3910,7 @@
         const resp = await fetch(TASKS_SCRIPT_URL + '?action=getAll');
         const data = await resp.json();
         if (data.success) {
-          if (Array.isArray(data.tasks)) { saveTasks(data.tasks); renderTasks(); }
+          if (Array.isArray(data.tasks)) { mergeLocalMeetingWarningsIntoCloud(data.tasks); saveTasks(data.tasks); renderTasks(); }
           if (Array.isArray(data.news)) { saveNews(data.news); renderNews(); }
           if (Array.isArray(data.transactions)) { saveTransactions_local(data.transactions); if (typeof renderFinanceSection === 'function') try { renderFinanceSection(); } catch(e){} }
           if (data.funding) {
@@ -4327,7 +4456,7 @@
         description: desc,
         priority,
         deadline,
-        department: currentDept,
+        department: (itemType === 'meeting' && meetingCat === 'general') ? 'all' : currentDept,
         status: 'todo',
         type: itemType, // 'task' | 'meeting'
         meetingCategory: meetingCat, // 'general' | 'board' | 'dept'
@@ -4345,12 +4474,15 @@
       taskDesc.value = '';
       taskPriority.value = 'medium';
       taskDeadline.value = '';
-      if (meetingCategory) meetingCategory.value = 'general';
+      if (meetingCategory) meetingCategory.value = 'dept';
       if (meetingImportance) meetingImportance.value = 'none';
       if (meetingPointsDeductGroup) meetingPointsDeductGroup.style.display = 'none';
       if (meetingDeductPoints) meetingDeductPoints.value = '5';
 
       renderTasks();
+      if (typeof renderMeetingWarningsSection === 'function' && itemType === 'meeting' && meetingCat === 'general') {
+        renderMeetingWarningsSection();
+      }
       if (currentView === 'tracker') {
         renderProgressTracker();
       }
@@ -4385,8 +4517,10 @@
     // Render tasks
     function renderTasks() {
       const allDeptTasks = getTasks().filter(t => {
+        // Keep General Meetings isolated in the dedicated General Meetings tab
+        if (t.type === 'meeting' && (t.meetingCategory === 'general' || t.department === 'all' || (t.id && t.id.startsWith('gm_')))) return false;
         if (t.department === currentDept || t.department === 'all') return true;
-        if (t.type === 'meeting' && (t.meetingCategory === 'general' || t.meetingCategory === 'board')) return true;
+        if (t.type === 'meeting' && t.meetingCategory === 'board') return true;
         return false;
       });
 
@@ -19784,8 +19918,10 @@
       }
       
       const tasks = getTasks().filter(t => {
+        // Keep General Meetings isolated in the dedicated General Meetings tab
+        if (t.type === 'meeting' && (t.meetingCategory === 'general' || t.department === 'all' || (t.id && t.id.startsWith('gm_')))) return false;
         if (t.department === currentDept || t.department === 'all') return true;
-        if (t.type === 'meeting' && (t.meetingCategory === 'general' || t.meetingCategory === 'board')) return true;
+        if (t.type === 'meeting' && t.meetingCategory === 'board') return true;
         return false;
       });
       const pointConfig = getDeptPointSystem(currentDept);
@@ -22525,16 +22661,12 @@
     function seedGeneralMeetingNov13() {
       try {
         let tasks = getTasks();
-        const existingMeeting = tasks.find(t => t.id === 'gm_20261113_1800');
+        let existingMeeting = tasks.find(t => t.id === 'gm_20261113_1800');
         
         const attendees = ['231002350', '251000305', '241002229', '241012132', '251003016', '251001377', '251000553', '251012364', '251001249', '251010424', '251000910'];
         const absentees = ['251000861', '251001982', '241000881', '251001035', '241002278', '261010676', '252000200', '231000393', '251010151', '221011368', '251001767', '221003996', '221010336', '231003934', '231003587', '261007066', '251010610', '261002081', '241001412', '241010954'];
-        
-        if (!existingMeeting) {
-          const memberProgress = {};
-          attendees.forEach(id => memberProgress[id] = 'attended');
-          absentees.forEach(id => memberProgress[id] = 'not_done');
-          
+
+        const buildMeetingWarnings = () => {
           const meetingWarnings = {};
           absentees.forEach(id => {
             meetingWarnings[id] = {
@@ -22543,7 +22675,17 @@
               issuedBy: 'CEO'
             };
           });
-          
+          return meetingWarnings;
+        };
+
+        const buildMemberProgress = () => {
+          const memberProgress = {};
+          attendees.forEach(id => memberProgress[id] = 'attended');
+          absentees.forEach(id => memberProgress[id] = 'not_done');
+          return memberProgress;
+        };
+        
+        if (!existingMeeting) {
           const meetingTask = {
             id: 'gm_20261113_1800',
             title: 'General Meeting - 13/11/2026 at 6:00 PM',
@@ -22556,13 +22698,30 @@
             meetingCategory: 'general',
             meetingImportance: 'warning',
             pointsDeduction: 0,
-            memberProgress: memberProgress,
-            meetingWarnings: meetingWarnings,
+            memberProgress: buildMemberProgress(),
+            meetingWarnings: buildMeetingWarnings(),
             createdAt: '2026-11-13T18:00:00.000Z'
           };
           tasks.unshift(meetingTask);
           saveTasks(tasks);
           pushTaskToCloud(meetingTask);
+        } else {
+          // Patch: ensure meetingWarnings exist on the existing task (cloud may strip them)
+          let patched = false;
+          if (!existingMeeting.meetingWarnings || Object.keys(existingMeeting.meetingWarnings).length === 0) {
+            existingMeeting.meetingWarnings = buildMeetingWarnings();
+            patched = true;
+          }
+          if (!existingMeeting.type) { existingMeeting.type = 'meeting'; patched = true; }
+          if (!existingMeeting.meetingCategory) { existingMeeting.meetingCategory = 'general'; patched = true; }
+          if (patched) {
+            saveTasks(tasks);
+            updateTaskInCloud(existingMeeting.id, {
+              meetingWarnings: existingMeeting.meetingWarnings,
+              type: existingMeeting.type,
+              meetingCategory: existingMeeting.meetingCategory
+            });
+          }
         }
       } catch (e) {
         console.warn('Failed to seed Nov 13 meeting:', e);
@@ -22584,7 +22743,11 @@
       }
 
       const tasks = getTasks();
-      const generalMeetings = tasks.filter(t => t.type === 'meeting' && (t.meetingCategory === 'general' || t.department === 'all'));
+      const generalMeetings = tasks
+        .filter(t => t.type === 'meeting' && (t.meetingCategory === 'general' || t.department === 'all' || (t.id && t.id.startsWith('gm_'))))
+        .sort((a, b) => new Date(b.deadline || b.createdAt || 0) - new Date(a.deadline || a.createdAt || 0));
+      
+      renderGeneralMeetingsLog(generalMeetings, isCeo);
       
       // Calculate member standings
       const memberList = Object.entries(MEMBERS_DATABASE)
@@ -22952,6 +23115,552 @@
         renderMeetingWarningsSection();
       });
     });
+
+    let editingGeneralMeetingId = null;
+
+    function renderGeneralMeetingsLog(generalMeetings, isCeo) {
+      const logEl = document.getElementById('general-meetings-log');
+      if (!logEl) return;
+
+      if (!generalMeetings || generalMeetings.length === 0) {
+        logEl.innerHTML = `
+          <div style="padding: 20px; border-radius: 10px; border: 1px dashed rgba(255,255,255,0.12); background: rgba(15, 23, 42, 0.4); text-align: center; color: var(--white-muted); font-size: 0.86rem;">
+            No general meetings recorded yet.${isCeo ? ' Click <strong>"📅 Log General Meeting &amp; Attendance"</strong> above to record one.' : ''}
+          </div>`;
+        return;
+      }
+
+      logEl.innerHTML = generalMeetings.map(mtg => {
+        const progress = mtg.memberProgress || {};
+        const warnings = mtg.meetingWarnings || {};
+        const attendedIds = [];
+        const absentIds = [];
+        const exemptIds = [];
+
+        Object.entries(MEMBERS_DATABASE).forEach(([id, m]) => {
+          if (id === '861' || id === 'test 3' || id === '2006' || m.hide || isExemptFromMeetingWarnings(id)) return;
+          if (progress[id] === 'attended') {
+            attendedIds.push(id);
+          } else if (warnings[id] && warnings[id].warned) {
+            absentIds.push(id);
+          } else if (progress[id] === 'excused') {
+            exemptIds.push(id);
+          } else if (progress[id] === 'not_done') {
+            absentIds.push(id);
+          }
+        });
+
+        const dtSource = mtg.deadline || mtg.createdAt;
+        const dtFormatted = dtSource ? new Date(dtSource).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Date not set';
+
+        const memberPill = (id, colorBg, colorBorder, colorText) => {
+          const m = MEMBERS_DATABASE[id];
+          const label = m ? (m.fullName || m.name) : id;
+          return `<span style="display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; background: ${colorBg}; border: 1px solid ${colorBorder}; color: ${colorText}; margin: 2px;">${escapeHtml(label)}</span>`;
+        };
+
+        const attendedHtml = attendedIds.length > 0
+          ? attendedIds.map(id => memberPill(id, 'rgba(16,185,129,0.14)', 'rgba(16,185,129,0.35)', '#6ee7b7')).join('')
+          : '<span style="color: var(--white-muted); font-size: 0.78rem;">None recorded</span>';
+        const absentHtml = absentIds.length > 0
+          ? absentIds.map(id => memberPill(id, 'rgba(239,68,68,0.14)', 'rgba(239,68,68,0.35)', '#fca5a5')).join('')
+          : '<span style="color: #6ee7b7; font-size: 0.78rem;">0 absent</span>';
+
+        return `
+          <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 12px; padding: 14px 18px;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span style="font-size: 0.98rem; font-weight: 800; color: #fff;">🌐 ${escapeHtml(mtg.title)}</span>
+                  <span style="font-size: 0.74rem; color: #93c5fd; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); padding: 2px 8px; border-radius: 10px;">${escapeHtml(dtFormatted)}</span>
+                </div>
+                ${mtg.description ? `<p style="margin: 4px 0 0 0; font-size: 0.8rem; color: var(--white-muted);">${escapeHtml(mtg.description)}</p>` : ''}
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 0.76rem;">
+                  <span style="padding: 2px 9px; border-radius: 10px; background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); font-weight: 700;">✅ ${attendedIds.length} Attended</span>
+                  <span style="padding: 2px 9px; border-radius: 10px; background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); font-weight: 700;">⚠️ ${absentIds.length} Absent (Warned)</span>
+                  <span style="padding: 2px 9px; border-radius: 10px; background: rgba(148,163,184,0.14); color: #94a3b8; border: 1px solid rgba(148,163,184,0.25); font-weight: 600;">🛡️ ${exemptIds.length} Exempt</span>
+                </div>
+              </div>
+              ${isCeo ? `
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" onclick="openCreateMeetingModal('${mtg.id}')" style="padding: 6px 12px; border-radius: 7px; background: rgba(59, 130, 246, 0.18); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd; font-size: 0.78rem; font-weight: 700; cursor: pointer;">✏️ Edit Attendance</button>
+                  <button type="button" onclick="deleteGeneralMeeting('${mtg.id}')" style="padding: 6px 10px; border-radius: 7px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #f87171; font-size: 0.78rem; font-weight: 700; cursor: pointer;">🗑️ Delete</button>
+                </div>
+              ` : ''}
+            </div>
+            <details style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px;">
+              <summary style="cursor: pointer; font-size: 0.78rem; font-weight: 600; color: #93c5fd; user-select: none;">View Attendance Breakdown</summary>
+              <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                <div>
+                  <div style="font-size: 0.74rem; font-weight: 700; color: #34d399; margin-bottom: 4px;">✅ Attended (${attendedIds.length})</div>
+                  <div>${attendedHtml}</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.74rem; font-weight: 700; color: #f87171; margin-bottom: 4px;">⚠️ Absent &amp; Warned (${absentIds.length})</div>
+                  <div>${absentHtml}</div>
+                </div>
+              </div>
+            </details>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteGeneralMeeting(meetingId) {
+      const currentReg = safeSession.getItem('aeris_auth_reg');
+      if (!isCeoUser(currentReg)) {
+        alert("Unauthorized: Only the CEO can delete general meetings.");
+        return;
+      }
+      const tasks = getTasks();
+      const target = tasks.find(t => t.id === meetingId);
+      if (!target) return;
+      if (!confirm(`Delete "${target.title}"? This will also remove any warnings associated with this meeting.`)) return;
+
+      const updated = tasks.filter(t => t.id !== meetingId);
+      saveTasks(updated);
+      deleteTaskFromCloud(meetingId);
+      renderMeetingWarningsSection();
+      if (typeof renderProgressTracker === 'function') renderProgressTracker();
+    }
+
+    /* ========== ISSUE MEETING & TRACK ATTENDANCE MODAL CONTROLLER ========== */
+    const modalCreateMeeting = document.getElementById('modal-create-track-meeting');
+    const btnOpenCreateMeeting = document.getElementById('btn-open-create-meeting-modal');
+    const btnCloseCreateMeeting = document.getElementById('modal-create-meeting-close-btn');
+    const btnCancelCreateMeeting = document.getElementById('modal-create-meeting-cancel-btn');
+    const btnSubmitCreateMeeting = document.getElementById('btn-submit-create-meeting');
+    const newMtgDatetimeInput = document.getElementById('new-mtg-datetime');
+    const newMtgTitleInput = document.getElementById('new-mtg-title');
+
+    if (newMtgDatetimeInput && newMtgTitleInput) {
+      newMtgDatetimeInput.addEventListener('change', () => {
+        const currentVal = newMtgTitleInput.value.trim();
+        if (!currentVal || currentVal.startsWith('General Meeting - ')) {
+          const dt = new Date(newMtgDatetimeInput.value);
+          if (!isNaN(dt.getTime())) {
+            const dateStr = dt.toLocaleDateString('en-GB');
+            const timeStr = dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            newMtgTitleInput.value = `General Meeting - ${dateStr} at ${timeStr}`;
+          }
+        }
+      });
+    }
+
+    // Open modal
+    if (btnOpenCreateMeeting) {
+      btnOpenCreateMeeting.addEventListener('click', () => openCreateMeetingModal());
+    }
+    if (btnCloseCreateMeeting) {
+      btnCloseCreateMeeting.addEventListener('click', () => closeCreateMeetingModal());
+    }
+    if (btnCancelCreateMeeting) {
+      btnCancelCreateMeeting.addEventListener('click', () => closeCreateMeetingModal());
+    }
+    if (btnSubmitCreateMeeting) {
+      btnSubmitCreateMeeting.addEventListener('click', () => submitCreateMeeting());
+    }
+
+    function closeCreateMeetingModal() {
+      editingGeneralMeetingId = null;
+      if (modalCreateMeeting) modalCreateMeeting.style.display = 'none';
+    }
+
+    function openCreateMeetingModal(editMeetingId = null) {
+      if (!modalCreateMeeting) return;
+      const currentReg = safeSession.getItem('aeris_auth_reg');
+      if (!isCeoUser(currentReg)) {
+        alert("Unauthorized: Only the CEO can issue meetings and track attendance.");
+        return;
+      }
+
+      editingGeneralMeetingId = editMeetingId || null;
+      const existingMeeting = editingGeneralMeetingId ? getTasks().find(t => t.id === editingGeneralMeetingId) : null;
+
+      // Reset or pre-fill form fields
+      const titleInput = document.getElementById('new-mtg-title');
+      const datetimeInput = document.getElementById('new-mtg-datetime');
+      const descInput = document.getElementById('new-mtg-desc');
+      if (existingMeeting) {
+        if (titleInput) titleInput.value = existingMeeting.title || '';
+        if (datetimeInput) datetimeInput.value = (existingMeeting.deadline || '').slice(0, 16);
+        if (descInput) descInput.value = existingMeeting.description || '';
+      } else {
+        if (titleInput) titleInput.value = '';
+        if (datetimeInput) datetimeInput.value = '';
+        if (descInput) descInput.value = '';
+      }
+
+      const statusMsg = document.getElementById('new-mtg-status-msg');
+      if (statusMsg) statusMsg.style.display = 'none';
+
+      const searchInput = document.getElementById('mtg-attendee-search');
+      if (searchInput) searchInput.value = '';
+
+      const submitLabel = btnSubmitCreateMeeting?.querySelector('span');
+      if (submitLabel) {
+        submitLabel.textContent = existingMeeting ? 'Save Attendance & Update Warnings' : 'Confirm Meeting & Issue Warnings';
+      }
+
+      // Populate attendee checklist (passing pre-attended IDs when editing)
+      const preCheckedIds = existingMeeting && existingMeeting.memberProgress
+        ? Object.keys(existingMeeting.memberProgress).filter(id => existingMeeting.memberProgress[id] === 'attended')
+        : [];
+      populateAttendeeChecklist('', preCheckedIds);
+
+      modalCreateMeeting.style.display = 'flex';
+    }
+
+    function getCheckedAttendeeIds() {
+      const checkboxes = document.querySelectorAll('#mtg-attendees-checklist input[type="checkbox"][data-member-id]');
+      const checked = [];
+      checkboxes.forEach(cb => { if (cb.checked) checked.push(cb.dataset.memberId); });
+      return checked;
+    }
+
+    function getAllAttendeeCheckboxMemberIds() {
+      const checkboxes = document.querySelectorAll('#mtg-attendees-checklist input[type="checkbox"][data-member-id]');
+      const all = [];
+      checkboxes.forEach(cb => all.push(cb.dataset.memberId));
+      return all;
+    }
+
+    function isBoardMember(regId) {
+      const m = MEMBERS_DATABASE[regId];
+      if (!m) return false;
+      return ['ceo', 'cfo', 'head', 'vice_head'].includes(m.role);
+    }
+
+    function populateAttendeeChecklist(filterQuery = '', preCheckedIds = null) {
+      const container = document.getElementById('mtg-attendees-checklist');
+      if (!container) return;
+
+      const exemptBoard = document.getElementById('mtg-exempt-board-cb')?.checked ?? true;
+      const q = filterQuery.toLowerCase().trim();
+
+      const members = Object.entries(MEMBERS_DATABASE)
+        .filter(([id, m]) => id !== '861' && id !== 'test 3' && id !== '2006' && !m.hide)
+        .filter(([id, m]) => !isExemptFromMeetingWarnings(id)) // skip CEO & advisors
+        .sort((a, b) => (a[1].name || '').localeCompare(b[1].name || ''));
+
+      // Preserve existing checked state or use preCheckedIds when editing
+      const previouslyChecked = Array.isArray(preCheckedIds)
+        ? new Set(preCheckedIds)
+        : new Set(getCheckedAttendeeIds());
+
+      let html = '';
+      members.forEach(([id, m]) => {
+        const matchesSearch = !q || (m.name && m.name.toLowerCase().includes(q)) || (m.fullName && m.fullName.toLowerCase().includes(q)) || id.includes(q);
+        if (!matchesSearch) return;
+
+        const isBoard = isBoardMember(id);
+        const isExemptFromAutoWarn = exemptBoard && isBoard;
+        const wasChecked = previouslyChecked.has(id);
+
+        const rolePill = isBoard
+          ? `<span style="background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); padding: 1px 7px; border-radius: 10px; font-size: 0.7rem; font-weight: 700; margin-left: 6px;">${escapeHtml(m.role === 'cfo' ? 'CFO' : m.role === 'head' ? 'HEAD' : m.role === 'vice_head' ? 'VICE HEAD' : m.role.toUpperCase())}</span>`
+          : '';
+
+        const exemptShield = isExemptFromAutoWarn
+          ? `<span style="color: #94a3b8; font-size: 0.72rem; margin-left: 6px;" title="Board member exempt from auto-warning (can still manually warn)">🛡️ Exempt</span>`
+          : '';
+
+        const deptPill = (m.depts || []).map(d =>
+          `<span style="background: rgba(255,255,255,0.06); color: #94a3b8; padding: 1px 6px; border-radius: 6px; font-size: 0.68rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.08);">${escapeHtml(d)}</span>`
+        ).join(' ');
+
+        html += `
+          <label style="display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.06); background: rgba(0,0,0,0.15); transition: background 0.15s;" onmouseenter="this.style.background='rgba(255,255,255,0.08)'" onmouseleave="this.style.background='rgba(0,0,0,0.15)'" data-is-board="${isBoard}" data-member-row-id="${id}">
+            <input type="checkbox" data-member-id="${id}" data-is-board="${isBoard}" ${wasChecked ? 'checked' : ''} style="accent-color: #22c55e; width: 17px; height: 17px; cursor: pointer; flex-shrink: 0;" onchange="updateMtgAttendancePillCounters()" />
+            <div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-weight: 600; font-size: 0.86rem; color: #fff;">${escapeHtml(m.fullName || m.name)}</span>
+                ${rolePill}${exemptShield}
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="font-size: 0.72rem; color: var(--white-muted); font-family: monospace;">ID: ${id}</span>
+                ${deptPill}
+              </div>
+            </div>
+          </label>
+        `;
+      });
+
+      container.innerHTML = html || '<p style="text-align: center; color: var(--white-muted); font-size: 0.85rem;">No members match your search.</p>';
+      updateMtgAttendancePillCounters();
+    }
+
+    function updateMtgAttendancePillCounters() {
+      const checkboxes = document.querySelectorAll('#mtg-attendees-checklist input[type="checkbox"][data-member-id]');
+      const exemptBoard = document.getElementById('mtg-exempt-board-cb')?.checked ?? true;
+
+      let attended = 0, absent = 0, exempt = 0;
+      checkboxes.forEach(cb => {
+        const isBoard = cb.dataset.isBoard === 'true';
+        if (cb.checked) {
+          attended++;
+        } else if (exemptBoard && isBoard) {
+          exempt++;
+        } else {
+          absent++;
+        }
+      });
+
+      const pillAttended = document.getElementById('pill-counter-attended');
+      const pillAbsent = document.getElementById('pill-counter-absent');
+      const pillExempt = document.getElementById('pill-counter-exempt');
+      if (pillAttended) pillAttended.textContent = `✅ ${attended} Attended`;
+      if (pillAbsent) pillAbsent.textContent = `⚠️ ${absent} Absent (Will receive warning)`;
+      if (pillExempt) pillExempt.textContent = `🛡️ ${exempt} Exempt`;
+    }
+
+    // Select All / Deselect All
+    const btnSelectAll = document.getElementById('btn-mtg-select-all');
+    const btnDeselectAll = document.getElementById('btn-mtg-deselect-all');
+    if (btnSelectAll) {
+      btnSelectAll.addEventListener('click', () => {
+        document.querySelectorAll('#mtg-attendees-checklist input[type="checkbox"][data-member-id]').forEach(cb => {
+          if (cb.closest('label').style.display !== 'none') cb.checked = true;
+        });
+        updateMtgAttendancePillCounters();
+      });
+    }
+    if (btnDeselectAll) {
+      btnDeselectAll.addEventListener('click', () => {
+        document.querySelectorAll('#mtg-attendees-checklist input[type="checkbox"][data-member-id]').forEach(cb => {
+          if (cb.closest('label').style.display !== 'none') cb.checked = false;
+        });
+        updateMtgAttendancePillCounters();
+      });
+    }
+
+    // Search filter for attendee checklist
+    const mtgAttendeeSearch = document.getElementById('mtg-attendee-search');
+    if (mtgAttendeeSearch) {
+      mtgAttendeeSearch.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        document.querySelectorAll('#mtg-attendees-checklist label[data-member-row-id]').forEach(row => {
+          const id = row.dataset.memberRowId;
+          const m = MEMBERS_DATABASE[id];
+          if (!m) { row.style.display = 'none'; return; }
+          const match = !q || (m.name && m.name.toLowerCase().includes(q)) || (m.fullName && m.fullName.toLowerCase().includes(q)) || id.includes(q);
+          row.style.display = match ? '' : 'none';
+        });
+      });
+    }
+
+    // Exempt board checkbox toggle
+    const mtgExemptBoardCb = document.getElementById('mtg-exempt-board-cb');
+    if (mtgExemptBoardCb) {
+      mtgExemptBoardCb.addEventListener('change', () => {
+        updateMtgAttendancePillCounters();
+        // Update exempt shield visibility
+        document.querySelectorAll('#mtg-attendees-checklist label[data-is-board="true"]').forEach(row => {
+          const shield = row.querySelector('[title*="Board member exempt"]');
+          if (shield) shield.style.display = mtgExemptBoardCb.checked ? '' : 'none';
+        });
+      });
+    }
+
+    // Submit: create meeting task + warn all unchecked non-exempt members
+    async function submitCreateMeeting() {
+      const currentReg = safeSession.getItem('aeris_auth_reg');
+      if (!isCeoUser(currentReg)) {
+        alert("Unauthorized.");
+        return;
+      }
+
+      const titleInput = document.getElementById('new-mtg-title');
+      const datetimeInput = document.getElementById('new-mtg-datetime');
+      const descInput = document.getElementById('new-mtg-desc');
+      const sendEmailCb = document.getElementById('new-mtg-send-email-cb');
+      const statusMsg = document.getElementById('new-mtg-status-msg');
+      const announceNewsCb = document.getElementById('new-mtg-announce-news-cb');
+      const exemptBoard = document.getElementById('mtg-exempt-board-cb')?.checked ?? true;
+
+      const title = (titleInput?.value || '').trim();
+      const datetime = (datetimeInput?.value || '').trim();
+      const desc = (descInput?.value || '').trim();
+      const sendEmail = sendEmailCb?.checked ?? true;
+      const announceNews = announceNewsCb?.checked ?? true;
+
+      if (!title) { alert("Please enter a meeting title."); return; }
+      if (!datetime) { alert("Please select the meeting date and time."); return; }
+
+      // Build ID from datetime (or reuse existing ID when editing)
+      const dtObj = new Date(datetime);
+      const mtgId = editingGeneralMeetingId || ('gm_' + dtObj.toISOString().replace(/[-:T]/g, '').slice(0, 12));
+
+      // Check if meeting already exists (only when creating a new one)
+      const tasks = getTasks();
+      const existingIndex = editingGeneralMeetingId ? tasks.findIndex(t => t.id === editingGeneralMeetingId) : -1;
+      if (!editingGeneralMeetingId && tasks.find(t => t.id === mtgId)) {
+        alert("A meeting with this exact date/time already exists. Please choose a different time or edit the existing meeting from the General Meetings tab.");
+        return;
+      }
+      const previousWarnings = (existingIndex !== -1 && tasks[existingIndex].meetingWarnings) ? tasks[existingIndex].meetingWarnings : {};
+
+      // Collect attendance
+      const checkboxes = document.querySelectorAll('#mtg-attendees-checklist input[type="checkbox"][data-member-id]');
+      const memberProgress = {};
+      const meetingWarnings = {};
+      const attendedList = [];
+      const absentList = [];
+      const newlyAbsentList = [];
+      const exemptList = [];
+
+      checkboxes.forEach(cb => {
+        const memberId = cb.dataset.memberId;
+        const isBoard = cb.dataset.isBoard === 'true';
+
+        if (cb.checked) {
+          memberProgress[memberId] = 'attended';
+          attendedList.push(memberId);
+        } else if (exemptBoard && isBoard) {
+          memberProgress[memberId] = 'excused';
+          exemptList.push(memberId);
+        } else {
+          memberProgress[memberId] = 'not_done';
+          meetingWarnings[memberId] = previousWarnings[memberId] && previousWarnings[memberId].warned
+            ? previousWarnings[memberId]
+            : {
+                warned: true,
+                issuedAt: new Date().toISOString(),
+                issuedBy: 'CEO'
+              };
+          absentList.push(memberId);
+          if (!previousWarnings[memberId] || !previousWarnings[memberId].warned) {
+            newlyAbsentList.push(memberId);
+          }
+        }
+      });
+
+      if (absentList.length === 0 && !confirm("No members will receive warnings — everyone is marked as attended or exempt. Continue?")) {
+        return;
+      }
+
+      // Show processing state
+      if (statusMsg) {
+        statusMsg.style.display = 'block';
+        statusMsg.style.background = 'rgba(59, 130, 246, 0.15)';
+        statusMsg.style.border = '1px solid rgba(59, 130, 246, 0.35)';
+        statusMsg.style.color = '#93c5fd';
+        statusMsg.textContent = editingGeneralMeetingId
+          ? `⏳ Updating attendance... ${newlyAbsentList.length} newly absent member(s) will be emailed.`
+          : `⏳ Processing meeting... ${absentList.length} absent member(s) will be warned.`;
+      }
+
+      // Disable submit button
+      if (btnSubmitCreateMeeting) {
+        btnSubmitCreateMeeting.disabled = true;
+        btnSubmitCreateMeeting.style.opacity = '0.5';
+      }
+
+      // Create or update the meeting record (department: 'all' + meetingCategory: 'general' keeps it exclusively in the General Meetings tab)
+      const meetingTask = {
+        id: mtgId,
+        title: title,
+        description: desc || `General team meeting tracked via CEO General Meetings tab.`,
+        priority: 'high',
+        deadline: datetime,
+        department: 'all',
+        status: 'done',
+        type: 'meeting',
+        meetingCategory: 'general',
+        meetingImportance: absentList.length > 0 ? 'warning' : 'none',
+        pointsDeduction: 0,
+        memberProgress: memberProgress,
+        meetingWarnings: meetingWarnings,
+        createdAt: existingIndex !== -1 ? (tasks[existingIndex].createdAt || new Date().toISOString()) : new Date().toISOString()
+      };
+
+      if (existingIndex !== -1) {
+        tasks[existingIndex] = meetingTask;
+        saveTasks(tasks);
+        updateTaskInCloud(mtgId, {
+          title: meetingTask.title,
+          description: meetingTask.description,
+          deadline: meetingTask.deadline,
+          meetingImportance: meetingTask.meetingImportance,
+          memberProgress: meetingTask.memberProgress,
+          meetingWarnings: meetingTask.meetingWarnings
+        });
+      } else {
+        tasks.unshift(meetingTask);
+        saveTasks(tasks);
+        pushTaskToCloud(meetingTask);
+      }
+
+      const emailTargets = editingGeneralMeetingId ? newlyAbsentList : absentList;
+
+      if (typeof logToMailerConsole === 'function') {
+        logToMailerConsole(`📅 General Meeting ${editingGeneralMeetingId ? 'updated' : 'recorded'}: "${title}"`, 'sys');
+        logToMailerConsole(`✅ ${attendedList.length} attended | ⚠️ ${absentList.length} absent (warned) | 🛡️ ${exemptList.length} exempt`, 'sys');
+      }
+
+      // Send warning emails to absent members (only newly absent if editing)
+      if (sendEmail && emailTargets.length > 0) {
+        for (const memberId of emailTargets) {
+          const member = MEMBERS_DATABASE[memberId];
+          if (!member || !member.email) continue;
+
+          const subject = `⚠️ [A.E.R.I.S.] Official Meeting Warning — ${title}`;
+          const body = `Dear ${member.fullName || member.name},\n\nThis is an official notice from the A.E.R.I.S. Executive Office.\n\nYou have been issued a formal warning for your absence from the following mandatory general meeting:\n\n📅 Meeting: ${title}\n📋 Description: ${desc || 'General team meeting'}\n\nGeneral meeting attendance is mandatory for operational coordination and project readiness. As a team member, maintaining attendance standards is essential.\n\nDate Issued: ${new Date().toLocaleDateString()}\nIssued by: Team CEO (Executive Office)\n\nPlease contact the CEO or your department head immediately if you have any questions.\n\nBest regards,\nA.E.R.I.S. Executive Office`;
+
+          try {
+            await sendMailerEmail(member.email, member.fullName || member.name, subject, body, true);
+          } catch (emailErr) {
+            console.warn(`Failed to send warning email to ${member.name}:`, emailErr);
+          }
+        }
+      }
+
+      // Announce in team news
+      if (announceNews && typeof getNews === 'function' && typeof saveNews === 'function') {
+        try {
+          const news = getNews();
+          const dateStr = dtObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          const timeStr = dtObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+          news.unshift({
+            id: 'news_' + mtgId,
+            title: `General Meeting Attendance Recorded — ${dateStr} at ${timeStr}`,
+            body: `Meeting attendance for "${title}" has been officially concluded and recorded.\n\n✅ ${attendedList.length} members attended.\n⚠️ ${absentList.length} member(s) received official warnings for absence.\n🛡️ ${exemptList.length} board member(s) exempt.\n\nAll absent members have been notified via email. Check the Meeting Warnings tab for the full public scoreboard.`,
+            author: 'CEO — Abduljabar Asaad',
+            createdAt: new Date().toISOString(),
+            priority: 'high'
+          });
+          saveNews(news);
+          if (typeof pushNewsToCloud === 'function') {
+            pushNewsToCloud(news[0]);
+          }
+        } catch (newsErr) {
+          console.warn('Failed to post attendance news:', newsErr);
+        }
+      }
+
+      // Success message
+      if (statusMsg) {
+        statusMsg.style.background = 'rgba(16, 185, 129, 0.15)';
+        statusMsg.style.border = '1px solid rgba(16, 185, 129, 0.35)';
+        statusMsg.style.color = '#6ee7b7';
+        statusMsg.textContent = `✅ Meeting "${title}" recorded! ${attendedList.length} attended, ${absentList.length} warned, ${exemptList.length} exempt.`;
+      }
+
+      // Re-enable submit button
+      if (btnSubmitCreateMeeting) {
+        btnSubmitCreateMeeting.disabled = false;
+        btnSubmitCreateMeeting.style.opacity = '1';
+      }
+
+      // Close after delay and re-render all views
+      setTimeout(() => {
+        closeCreateMeetingModal();
+        renderMeetingWarningsSection();
+        if (typeof renderProgressTracker === 'function') renderProgressTracker();
+        if (typeof renderTasks === 'function') renderTasks();
+        if (typeof renderNews === 'function') try { renderNews(); } catch(e){}
+      }, 1500);
+    }
 
   </script>
 
