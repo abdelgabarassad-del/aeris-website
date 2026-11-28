@@ -531,6 +531,9 @@
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   <span id="finance-export-text">Export Ledger</span>
                 </button>
+                <button class="btn-secondary" id="finance-export-xlsx-btn" onclick="exportNeatFinancialWorkbook()" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer;" title="Download a neat 3-sheet Excel workbook (Budget, Funding, and CEO/CFO Edit Log)">
+                  <span>📊 Clean Workbook (.xls)</span>
+                </button>
                 <button class="btn-primary" id="finance-remove-all-btn" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
                   <span id="finance-remove-all-text">Remove All</span>
@@ -574,6 +577,24 @@
             
             <div class="tracker-table-container">
               <table class="tracker-table" id="finance-table" style="min-width: 1000px;">
+                <!-- Rendered Dynamically -->
+              </table>
+            </div>
+          </div>
+
+          <!-- CEO & CFO Edit Audit Log (Budget & Funding Spreadsheet History) -->
+          <div class="tracker-card" id="finance-audit-card">
+            <div class="tracker-card__header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+              <div class="tracker-card__title-group">
+                <h2 style="margin: 0; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.05em;">📜 CEO &amp; CFO Edit Audit Log</h2>
+                <span style="font-size: 0.78rem; color: var(--white-muted); display: block; margin-top: 2px;">Every Budget &amp; Funding edit by the CEO or CFO is automatically recorded here and synced to the spreadsheet.</span>
+              </div>
+              <button class="btn-secondary" onclick="exportNeatFinancialWorkbook()" style="padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; font-size: 0.82rem; font-weight: 600; cursor: pointer;">
+                📊 Download Organized Workbook (.xls)
+              </button>
+            </div>
+            <div class="tracker-table-container">
+              <table class="tracker-table" id="finance-audit-table" style="min-width: 900px;">
                 <!-- Rendered Dynamically -->
               </table>
             </div>
@@ -657,6 +678,9 @@
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                   <span>Record Payment</span>
                 </button>
+                <button class="btn-secondary" id="funding-export-xlsx-btn" onclick="exportNeatFinancialWorkbook()" style="height: 38px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border-radius: 6px; padding: 0 12px; font-weight: 600; font-size: 0.85rem; cursor: pointer;" title="Download a neat 3-sheet Excel workbook (Budget, Funding, and CEO/CFO Edit Log)">
+                  <span>📊 Clean Workbook (.xls)</span>
+                </button>
               </div>
             </div>
             <div class="tracker-table-container">
@@ -702,6 +726,24 @@
                 <tbody id="funding-history-tbody">
                   <!-- Populated dynamically -->
                 </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CEO & CFO Edit Audit Log (Funding View) -->
+          <div class="tracker-card" id="funding-audit-card">
+            <div class="tracker-card__header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+              <div class="tracker-card__title-group">
+                <h2 style="margin: 0; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.05em;">📜 CEO &amp; CFO Edit Audit Log</h2>
+                <span style="font-size: 0.78rem; color: var(--white-muted); display: block; margin-top: 2px;">Automatic spreadsheet-ready history of every CEO &amp; CFO edit across Budget and Funding.</span>
+              </div>
+              <button class="btn-secondary" onclick="exportNeatFinancialWorkbook()" style="padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; font-size: 0.82rem; font-weight: 600; cursor: pointer;">
+                📊 Download Organized Workbook (.xls)
+              </button>
+            </div>
+            <div class="tracker-table-container">
+              <table class="tracker-table" id="funding-audit-table" style="min-width: 900px;">
+                <!-- Rendered Dynamically -->
               </table>
             </div>
           </div>
@@ -3749,6 +3791,7 @@
     // ===== GOOGLE SHEETS CLOUD SYNC =====
     // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT URL BELOW:
     const TASKS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0PXZs5h6vJbdMOqtuXFKBfXNRaAO9s0F6OVBYzbvlNuhRlhnBbsmdsGtcpztEvUuk/exec';
+    const FINANCE_AUDIT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyURz3Hvg6m5sjG8TCG62fiCX9ZuvyygJcYHVkoYJvRu464shyYkg2G7vEUCF_Szfmp/exec';
     let _cloudSyncEnabled = TASKS_SCRIPT_URL && !TASKS_SCRIPT_URL.includes('YOUR_DEPLOYED_SCRIPT_ID_HERE');
     let _isSyncing = false;
     let _syncInterval = null;
@@ -20592,6 +20635,262 @@
       safeLocal.setItem(FINANCE_STORAGE_KEY, JSON.stringify(txs));
     }
 
+    /* ========== CEO & CFO AUTOMATIC SPREADSHEET AUDIT LOG & WORKBOOK EXPORTER ========== */
+    const FINANCE_AUDIT_STORAGE_KEY = 'aeris_finance_audit_log';
+
+    function getFinanceAuditLog() {
+      try {
+        const raw = JSON.parse(safeLocal.getItem(FINANCE_AUDIT_STORAGE_KEY));
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFinanceAuditLog(log) {
+      try {
+        safeLocal.setItem(FINANCE_AUDIT_STORAGE_KEY, JSON.stringify((log || []).slice(0, 500)));
+      } catch (e) {
+        console.warn('Failed to save finance audit log:', e);
+      }
+    }
+
+    function buildNeatBudgetRows() {
+      const txs = getTransactions().slice().sort((a, b) => new Date(b.date || b.createdAt || 0) - new Date(a.date || a.createdAt || 0));
+      return txs.map(tx => ({
+        date: tx.date || '',
+        type: tx.type === 'income' ? 'Income' : 'Spending',
+        purpose: tx.source_purpose || tx.description || '',
+        amount: Number(tx.amount || 0).toFixed(2),
+        addedBy: tx.addedBy || '',
+        updatedAt: tx.updatedAt ? new Date(tx.updatedAt).toLocaleString() : '',
+        notes: tx.notes || ''
+      }));
+    }
+
+    function buildNeatFundingRows() {
+      const data = getFundingData();
+      const rows = [];
+      Object.entries(MEMBERS_DATABASE)
+        .filter(([reg, m]) => !m.hide && reg !== '861' && reg !== 'test 3' && reg !== '2006')
+        .sort((a, b) => (a[1].fullName || a[1].name || '').localeCompare(b[1].fullName || b[1].name || ''))
+        .forEach(([reg, m]) => {
+          const target = Number((data.agreedAmounts && data.agreedAmounts[reg]) || 0);
+          const paid = (data.payments || []).filter(p => p.regNum === reg).reduce((sum, p) => sum + Number(p.amount || 0), 0);
+          const debt = Math.max(0, target - paid);
+          const warnings = (data.warnings && Array.isArray(data.warnings[reg])) ? data.warnings[reg].length : 0;
+          const deptLabel = (m.depts || []).map(d => d === 'non-technical' ? 'TDR & Marketing' : d).join(', ');
+          const status = target === 0 && paid === 0 ? 'No Target' : (debt === 0 ? 'Settled' : (paid > 0 ? 'Partial' : 'Unpaid'));
+          rows.push({
+            regNum: reg,
+            name: m.fullName || m.name || reg,
+            department: deptLabel,
+            agreedTarget: target.toFixed(2),
+            paid: paid.toFixed(2),
+            remainingDebt: debt.toFixed(2),
+            status,
+            warnings
+          });
+        });
+      return rows;
+    }
+
+    function recordFinanceAuditEntry({ tab, action, target = '', previousValue = '-', newValue = '-', notes = '' }) {
+      const activeReg = safeSession.getItem('aeris_auth_reg') || '';
+      const activeMember = MEMBERS_DATABASE[activeReg];
+      const actorName = activeMember ? (activeMember.fullName || activeMember.name) : 'Executive User';
+      const actorRole = activeMember ? (activeMember.role || '').toUpperCase() : 'CEO/CFO';
+
+      // Record edits made by CEO, CFO, or authorized finance managers
+      const entry = {
+        id: 'aud_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        timestamp: new Date().toISOString(),
+        tab: tab || 'Budget',
+        action: action || 'Edit',
+        actorName,
+        actorRole,
+        actorReg: activeReg,
+        target: String(target || ''),
+        previousValue: String(previousValue || '-'),
+        newValue: String(newValue || '-'),
+        notes: String(notes || '')
+      };
+
+      const log = getFinanceAuditLog();
+      log.unshift(entry);
+      saveFinanceAuditLog(log);
+      renderFinanceAuditTables();
+
+      // Push neatly organized audit row + clean workbook snapshot to Google Sheets
+      const financeSyncTarget = (typeof FINANCE_AUDIT_SCRIPT_URL !== 'undefined' && FINANCE_AUDIT_SCRIPT_URL) ? FINANCE_AUDIT_SCRIPT_URL : TASKS_SCRIPT_URL;
+      if (financeSyncTarget) {
+        try {
+          const auditParams = new URLSearchParams();
+          auditParams.append('action', 'logFinanceAudit');
+          auditParams.append('id', entry.id);
+          auditParams.append('timestamp', entry.timestamp);
+          auditParams.append('tab', entry.tab);
+          auditParams.append('actionType', entry.action);
+          auditParams.append('actorName', entry.actorName);
+          auditParams.append('actorRole', entry.actorRole);
+          auditParams.append('actorReg', entry.actorReg);
+          auditParams.append('target', entry.target);
+          auditParams.append('previousValue', entry.previousValue);
+          auditParams.append('newValue', entry.newValue);
+          auditParams.append('notes', entry.notes);
+          fetch(financeSyncTarget, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: auditParams }).catch(function(){});
+
+          const snapParams = new URLSearchParams();
+          snapParams.append('action', 'syncNeatFinanceWorkbook');
+          snapParams.append('budgetRows', JSON.stringify(buildNeatBudgetRows()));
+          snapParams.append('fundingRows', JSON.stringify(buildNeatFundingRows()));
+          snapParams.append('updatedBy', `${actorName} (${actorRole})`);
+          snapParams.append('updatedAt', entry.timestamp);
+          fetch(financeSyncTarget, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: snapParams }).catch(function(){});
+        } catch (err) {
+          console.warn('Cloud audit sync error:', err);
+        }
+      }
+    }
+
+    function renderFinanceAuditTables() {
+      const log = getFinanceAuditLog();
+      const buildHtml = () => {
+        let html = `
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Tab</th>
+              <th>Action</th>
+              <th>Edited By</th>
+              <th>Item / Member</th>
+              <th>Previous</th>
+              <th>New</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+        `;
+        if (log.length === 0) {
+          html += `<tr><td colspan="8" style="text-align: center; padding: 26px; color: var(--white-muted); font-style: italic;">No CEO/CFO edits recorded yet. Any edit in Budget or Funding will appear here automatically.</td></tr>`;
+        } else {
+          log.slice(0, 60).forEach(entry => {
+            const dt = new Date(entry.timestamp).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+            const tabBadge = entry.tab === 'Funding'
+              ? `<span style="background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700;">Funding</span>`
+              : `<span style="background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700;">Budget</span>`;
+            html += `
+              <tr>
+                <td style="font-size: 0.78rem; white-space: nowrap; color: var(--white-muted);">${escapeHtml(dt)}</td>
+                <td>${tabBadge}</td>
+                <td style="font-weight: 700; font-size: 0.82rem;">${escapeHtml(entry.action)}</td>
+                <td style="font-size: 0.82rem;"><strong>${escapeHtml(entry.actorName)}</strong> <span style="font-size: 0.72rem; color: var(--accent);">(${escapeHtml(entry.actorRole)})</span></td>
+                <td style="font-size: 0.82rem;">${escapeHtml(entry.target)}</td>
+                <td style="font-size: 0.78rem; color: #fca5a5;">${escapeHtml(entry.previousValue)}</td>
+                <td style="font-size: 0.78rem; color: #6ee7b7;">${escapeHtml(entry.newValue)}</td>
+                <td style="font-size: 0.76rem; color: var(--white-muted);">${escapeHtml(entry.notes || '-')}</td>
+              </tr>
+            `;
+          });
+        }
+        html += '</tbody>';
+        return html;
+      };
+
+      const html = buildHtml();
+      const finAuditTable = document.getElementById('finance-audit-table');
+      const fundAuditTable = document.getElementById('funding-audit-table');
+      if (finAuditTable) finAuditTable.innerHTML = html;
+      if (fundAuditTable) fundAuditTable.innerHTML = html;
+    }
+
+    function exportNeatFinancialWorkbook() {
+      const xmlEsc = (val) => String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+      const budgetRows = buildNeatBudgetRows();
+      const fundingRows = buildNeatFundingRows();
+      const auditRows = getFinanceAuditLog();
+
+      let totalIncome = 0, totalSpending = 0;
+      getTransactions().forEach(tx => {
+        if (tx.type === 'income') totalIncome += Number(tx.amount || 0);
+        else totalSpending += Number(tx.amount || 0);
+      });
+      const netBudget = totalIncome - totalSpending;
+
+      let totalAgreed = 0, totalPaid = 0, totalDebt = 0;
+      fundingRows.forEach(r => {
+        totalAgreed += Number(r.agreedTarget);
+        totalPaid += Number(r.paid);
+        totalDebt += Number(r.remainingDebt);
+      });
+
+      const makeRow = (cells, styleId = '') => {
+        const sAttr = styleId ? ` ss:StyleID="${styleId}"` : '';
+        return '<Row>' + cells.map(c => {
+          const isNum = typeof c === 'number' && !isNaN(c);
+          const type = isNum ? 'Number' : 'String';
+          return `<Cell${sAttr}><Data ss:Type="${type}">${isNum ? c : xmlEsc(c)}</Data></Cell>`;
+        }).join('') + '</Row>';
+      };
+
+      const sheet1Rows = [
+        makeRow(['A.E.R.I.S. — BUDGET LEDGER', '', '', '', '', '', ''], 'Title'),
+        makeRow(['Generated', new Date().toLocaleString(), 'Total Income (EGP)', totalIncome, 'Total Spending (EGP)', totalSpending, 'Net Budget (EGP): ' + netBudget.toFixed(2)], 'Summary'),
+        makeRow(['', '', '', '', '', '', '']),
+        makeRow(['Date', 'Type', 'Source / Purpose', 'Amount (EGP)', 'Added By', 'Last Updated', 'Notes'], 'Header'),
+        ...budgetRows.map(r => makeRow([r.date, r.type, r.purpose, Number(r.amount), r.addedBy, r.updatedAt, r.notes]))
+      ].join('');
+
+      const sheet2Rows = [
+        makeRow(['A.E.R.I.S. — FUNDING & CONTRIBUTIONS', '', '', '', '', '', '', ''], 'Title'),
+        makeRow(['Generated', new Date().toLocaleString(), 'Total Target (EGP)', totalAgreed, 'Total Collected (EGP)', totalPaid, 'Remaining Debt (EGP)', totalDebt], 'Summary'),
+        makeRow(['', '', '', '', '', '', '', '']),
+        makeRow(['Reg. No.', 'Member Name', 'Department', 'Agreed Target (EGP)', 'Paid (EGP)', 'Remaining Debt (EGP)', 'Status', 'Warnings'], 'Header'),
+        ...fundingRows.map(r => makeRow([r.regNum, r.name, r.department, Number(r.agreedTarget), Number(r.paid), Number(r.remainingDebt), r.status, Number(r.warnings)]))
+      ].join('');
+
+      const sheet3Rows = [
+        makeRow(['A.E.R.I.S. — CEO & CFO EDIT AUDIT LOG', '', '', '', '', '', '', ''], 'Title'),
+        makeRow(['Timestamp', 'Tab', 'Action', 'Edited By', 'Role', 'Item / Member', 'Previous Value', 'New Value', 'Notes'], 'Header'),
+        ...auditRows.map(a => makeRow([new Date(a.timestamp).toLocaleString(), a.tab, a.action, a.actorName, a.actorRole, a.target, a.previousValue, a.newValue, a.notes]))
+      ].join('');
+
+      const workbookXml = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:x="urn:schemas-microsoft-com:office:excel"
+  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal"><Font ss:FontName="Calibri" ss:Size="11"/></Style>
+    <Style ss:ID="Title"><Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0F172A" ss:Pattern="Solid"/></Style>
+    <Style ss:ID="Summary"><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/><Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/></Style>
+    <Style ss:ID="Header"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1E3A8A" ss:Pattern="Solid"/></Style>
+  </Styles>
+  <Worksheet ss:Name="Budget Ledger"><Table>${sheet1Rows}</Table></Worksheet>
+  <Worksheet ss:Name="Funding Contributions"><Table>${sheet2Rows}</Table></Worksheet>
+  <Worksheet ss:Name="CEO &amp; CFO Edit Log"><Table>${sheet3Rows}</Table></Worksheet>
+</Workbook>`;
+
+      const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `aeris_financial_workbook_${new Date().toISOString().slice(0, 10)}.xls`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      if (typeof logToMailerConsole === 'function') {
+        logToMailerConsole('Exported clean 3-sheet Financial Workbook (.xls).', 'sys');
+      }
+    }
+
     function renderFinanceSection() {
       const financeTable = document.getElementById('finance-table');
       if (!financeTable) return;
@@ -20793,6 +21092,7 @@
           };
         });
       }
+      renderFinanceAuditTables();
     }
 
     function addFinanceRecord() {
@@ -20854,6 +21154,14 @@
 
       saveTransactions(txs);
       pushTransactionToCloud(newTx);
+      recordFinanceAuditEntry({
+        tab: 'Budget',
+        action: typeVal === 'income' ? 'Added Income' : 'Added Spending',
+        target: sourceVal,
+        previousValue: '-',
+        newValue: `${typeVal === 'income' ? '+' : '-'}${amountVal.toFixed(2)} EGP (${newTx.date})`,
+        notes: notesVal
+      });
       
       // Reset form
       amountEl.value = '';
@@ -20881,6 +21189,14 @@
       txs = txs.filter(t => t.id !== id);
       saveTransactions(txs);
       deleteTransactionFromCloud(id);
+      recordFinanceAuditEntry({
+        tab: 'Budget',
+        action: 'Deleted Transaction',
+        target: tx.source_purpose || id,
+        previousValue: `${tx.type === 'income' ? '+' : '-'}${Number(tx.amount || 0).toFixed(2)} EGP (${tx.date || ''})`,
+        newValue: 'Deleted',
+        notes: tx.notes || ''
+      });
       
       renderFinanceSection();
       logToMailerConsole(`Deleted finance record: ${tx.type === 'income' ? 'Income' : 'Spending'} of ${tx.amount.toFixed(2)} EGP.`, 'sys');
@@ -20947,6 +21263,7 @@
       const activeReg = safeSession.getItem('aeris_auth_reg');
       const activeName = MEMBERS_DATABASE[activeReg]?.name || 'Unknown User';
 
+      const prevSummary = `${tx.type === 'income' ? '+' : '-'}${Number(tx.amount || 0).toFixed(2)} EGP | ${tx.source_purpose} (${tx.date})`;
       tx.edits = tx.edits || [];
       tx.edits.push({
         editor: activeName,
@@ -20965,6 +21282,14 @@
 
       saveTransactions(txs);
       syncAllTransactionsToCloud();
+      recordFinanceAuditEntry({
+        tab: 'Budget',
+        action: 'Edited Transaction',
+        target: sourceVal,
+        previousValue: prevSummary,
+        newValue: `${typeVal === 'income' ? '+' : '-'}${amountVal.toFixed(2)} EGP | ${sourceVal} (${dateVal})`,
+        notes: notesVal
+      });
       closeFinanceEditModal();
       renderFinanceSection();
       logToMailerConsole(`Edited finance record ID ${id}: New Amount is ${amountVal.toFixed(2)} EGP.`, 'sys');
@@ -21343,6 +21668,7 @@
           });
         }
       }
+      renderFinanceAuditTables();
     }
 
     function openPaymentModal(preSelectedReg = '') {
@@ -21426,6 +21752,14 @@
       });
 
       saveFundingData(data);
+      recordFinanceAuditEntry({
+        tab: 'Funding',
+        action: 'Recorded Payment',
+        target: `${MEMBERS_DATABASE[regVal]?.name || regVal} (${regVal})`,
+        previousValue: '-',
+        newValue: `+${amountVal.toFixed(2)} EGP (${dateVal})`,
+        notes: notesVal
+      });
       closePaymentModal();
       renderFundingSection();
       logToMailerConsole(`Recorded payment: ${amountVal.toFixed(2)} EGP from ${MEMBERS_DATABASE[regVal]?.name || regVal}.`, 'sys');
@@ -21440,6 +21774,14 @@
 
       data.payments = data.payments.filter(p => p.id !== id);
       saveFundingData(data);
+      recordFinanceAuditEntry({
+        tab: 'Funding',
+        action: 'Deleted Payment',
+        target: `${MEMBERS_DATABASE[record.regNum]?.name || record.regNum} (${record.regNum})`,
+        previousValue: `${Number(record.amount || 0).toFixed(2)} EGP (${record.date || ''})`,
+        newValue: 'Deleted',
+        notes: record.notes || ''
+      });
       renderFundingSection();
       logToMailerConsole(`Deleted payment record: ${record.amount.toFixed(2)} EGP for ${MEMBERS_DATABASE[record.regNum]?.name || record.regNum}.`, 'sys');
     }
@@ -21479,8 +21821,17 @@
       }
 
       const data = getFundingData();
+      const prevTarget = Number((data.agreedAmounts && data.agreedAmounts[regVal]) || 0);
       data.agreedAmounts[regVal] = amountVal;
       saveFundingData(data);
+      recordFinanceAuditEntry({
+        tab: 'Funding',
+        action: 'Updated Member Target',
+        target: `${MEMBERS_DATABASE[regVal]?.name || regVal} (${regVal})`,
+        previousValue: `${prevTarget.toFixed(2)} EGP`,
+        newValue: `${amountVal.toFixed(2)} EGP`,
+        notes: 'Individual target updated'
+      });
       closeAgreedModal();
       renderFundingSection();
       logToMailerConsole(`Updated target agreed contribution for ${MEMBERS_DATABASE[regVal]?.name || regVal} to ${amountVal.toFixed(2)} EGP.`, 'sys');
@@ -21521,6 +21872,14 @@
         }
       }
       saveFundingData(data);
+      recordFinanceAuditEntry({
+        tab: 'Funding',
+        action: 'Set Target for All Members',
+        target: 'All Active Members',
+        previousValue: 'Individual targets',
+        newValue: `${amountVal.toFixed(2)} EGP per member`,
+        notes: 'Bulk target update'
+      });
       closeAllTargetsModal();
       renderFundingSection();
       logToMailerConsole(`Updated target agreed contribution for ALL members to ${amountVal.toFixed(2)} EGP.`, 'sys');
@@ -21550,6 +21909,14 @@
       };
 
       saveFundingData(data);
+      recordFinanceAuditEntry({
+        tab: 'Funding',
+        action: 'Zeroed All Debts & Targets',
+        target: 'Entire Funding Tracker',
+        previousValue: 'Active targets/payments/warnings',
+        newValue: '0.00 EGP (Cleared)',
+        notes: 'Full funding reset'
+      });
       renderFundingSection();
       logToMailerConsole('All debts, targets, payments, and warnings in the fund tracker have been zeroed out to 0.00 EGP.', 'sys');
       alert("✅ Success: All debts, agreed targets, payments, and warnings in the fund tracker have been zeroed out.");
@@ -22063,6 +22430,14 @@
         // Clear localStorage transactions by setting to empty array
         saveTransactions([]);
         clearTransactionsFromCloud();
+        recordFinanceAuditEntry({
+          tab: 'Budget',
+          action: 'Cleared All Transactions',
+          target: 'Entire Budget Ledger',
+          previousValue: `${txCount} transaction(s)`,
+          newValue: '0 transactions',
+          notes: 'Full ledger reset'
+        });
 
         // Re-render the finance section
         renderFinanceSection();
@@ -22469,6 +22844,14 @@
 
       data.warnings[reg].push(newWarning);
       saveFundingData(data);
+      recordFinanceAuditEntry({
+        tab: 'Funding',
+        action: `Issued Financial Warning #${newWarning.count}`,
+        target: `${MEMBERS_DATABASE[reg]?.name || reg} (${reg})`,
+        previousValue: `${newWarning.count - 1} warning(s)`,
+        newValue: `${newWarning.count} warning(s) | Debt: ${debt.toFixed(2)} EGP`,
+        notes: `${reason}${notes ? ' — ' + notes : ''}`
+      });
 
       renderFundingSection();
       openWarningModal(reg);
@@ -22503,6 +22886,14 @@
       });
 
       saveFundingData(data);
+      recordFinanceAuditEntry({
+        tab: 'Funding',
+        action: 'Removed Financial Warning',
+        target: `${MEMBERS_DATABASE[reg]?.name || reg} (${reg})`,
+        previousValue: `${data.warnings[reg].length + 1} warning(s)`,
+        newValue: `${data.warnings[reg].length} warning(s)`,
+        notes: 'Single warning removed'
+      });
       renderFundingSection();
       openWarningModal(reg);
       logToMailerConsole(`Removed a financial warning for ${MEMBERS_DATABASE[reg]?.name || reg}.`, 'sys');
@@ -22517,6 +22908,14 @@
       data.warnings[reg] = [];
 
       saveFundingData(data);
+      recordFinanceAuditEntry({
+        tab: 'Funding',
+        action: 'Cleared All Warnings',
+        target: `${memberName} (${reg})`,
+        previousValue: 'Active warnings',
+        newValue: '0 warnings',
+        notes: 'Balance settled / warnings cleared'
+      });
       renderFundingSection();
       openWarningModal(reg);
       logToMailerConsole(`Cleared all financial warnings for ${memberName}.`, 'sys');
